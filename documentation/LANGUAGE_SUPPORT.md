@@ -9,7 +9,7 @@ the platform never claims a language it has not verified.
 
 | # | Language | ISO code | Translation | Speech (STT/TTS) | RAG retrieval |
 | --- | --- | --- | --- | --- | --- |
-| 1 | English | `en` | planned | planned | planned |
+| 1 | English | `en` | in progress (all shipped UI keys translated; team review pending) | planned | planned |
 | 2 | Hindi | `hi` | planned | planned | planned |
 | 3 | Bengali | `bn` | planned | planned | planned |
 | 4 | Marathi | `mr` | planned | planned | planned |

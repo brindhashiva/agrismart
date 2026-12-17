@@ -16,19 +16,41 @@ Status: complete.
 
 ## Phase 2 — Environment scaffolding and infrastructure
 
-- Backend skeleton: FastAPI app factory, settings module reading environment variables,
-  logging, error handling, `/health` route, Alembic initialized, initial migration with
-  `users`/`farms`/`plots`/`sensor_devices`/`sensor_readings`.
-- Frontend skeleton: Vite + React + TypeScript project, routing, layout shell, i18n
-  wiring with English first, API client stub.
-- Local infrastructure: `docker-compose.yml` for PostgreSQL and an MQTT broker (Mosquitto).
-- CI skeleton: lint + format + test workflow.
-- `requirements.txt` / `package.json` pinned.
+Implemented:
+
+- Backend skeleton: FastAPI application factory, env-driven settings, JSON structured
+  logging, uniform problem-style error responses with trace IDs, configurable CORS,
+  `/api/v1` versioned router structure, `/health/live|ready|db` endpoints, sensor
+  provider contract (`SensorReading`/`SensorProvider` with mandatory `data_source`
+  lineage) ready for the Phase 3 simulator and later hardware.
+- Database: SQLAlchemy ORM for the five Phase 2 entities, session management with
+  transactional scope, Alembic environment driven by app settings, and migration
+  `0001_initial_tables` (users, farms, plots, sensor_devices, sensor_readings) with
+  lineage index and idempotent-ingestion unique constraint.
+- Frontend skeleton: Vite + React + TypeScript app with router, responsive
+  sidebar/topbar layout, dashboard page with real backend health data, reusable
+  status/loading/error/empty components, i18n foundation with validated English only,
+  and navigation for all 15 planned feature modules, each honestly marked Coming soon.
+- Infrastructure: docker-compose.yml (PostgreSQL 16 + Mosquitto with persistent volumes
+  and health checks), Mosquitto config with MQTT + WebSocket listeners.
+- Testing: 25 backend unit tests (health/API errors, sensor contract, ORM persistence
+  via SQLite engine, offline PostgreSQL-dialect migration SQL), guarded DB integration
+  tests, frontend type-check + production build test, and a stack verification script
+  (`scripts/verify_stack.sh`).
+
+Verification notes: frontend build, backend startup, health endpoints, MQTT
+publish/subscribe round-trip and dev-proxy frontend-backend integration were executed
+successfully in the development environment. Docker commands require membership in the
+`docker` group on this machine, so the compose PostgreSQL run (and therefore the
+guarded database integration tests) still needs to be executed once permissions are
+granted (`sudo usermod -aG docker $USER` then re-login).
 
 Dependencies: Phase 1.
 
-Exit criteria: `docker compose up` + `uvicorn` + `npm run dev` all start cleanly;
-migration applies; CI green on an empty test suite.
+Exit criteria: docker compose + uvicorn + npm run dev all start cleanly; migration
+applies; CI green — largely met locally except the compose-database run noted above.
+
+Status: complete (database integration re-run pending docker group access).
 
 ## Phase 3 — Identity, farms, and simulated sensor ingestion
 

@@ -1,0 +1,46 @@
+# AgriSmart local infrastructure: PostgreSQL + Mosquitto MQTT broker.
+# Application services (backend/frontend) run on the host during development.
+# Values default to the names in .env.example; a root .env overrides them.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: agrismart-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-agrismart}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agrismart}
+      POSTGRES_DB: ${POSTGRES_DB:-agrismart}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-agrismart} -d ${POSTGRES_DB:-agrismart}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: agrismart-mosquitto
+    ports:
+      - "1883:1883"     # MQTT (sensor ingestion; hardware later)
+      - "9001:9001"     # MQTT over WebSocket (frontend live updates, Phase 4)
+    volumes:
+      - ./docker/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h localhost -t agrismart/healthcheck -m ok >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  mosquitto_data:
+  mosquitto_log:

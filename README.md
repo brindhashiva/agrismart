@@ -5,10 +5,10 @@ monitoring, machine-learning crop and input recommendations, CNN-based plant dis
 detection, a multilingual AI farmer assistant built on retrieval-augmented generation
 (RAG), a farm digital twin, and what-if simulation.
 
-**Status: Phase 1 (architecture and planning) is complete. No application code has been
-implemented yet.** Every capability described below is a design target, not a shipped
-feature. This project will not present unimplemented or simulated behavior as finished
-functionality.
+**Status: Phase 2 (software foundation) implemented.** Backend, database layer, frontend
+shell, local infrastructure definitions and automated tests exist. No AI features are
+implemented yet: every not-yet-built module renders an honest Coming soon page, and no
+placeholder or fabricated predictions are shown anywhere.
 
 ## Important scope note: hardware
 
@@ -97,25 +97,44 @@ matrix lives in `documentation/LANGUAGE_SUPPORT.md`.
 
 ## Running the project
 
-Nothing is runnable yet. Phase 1 produced documentation and the directory skeleton only;
-dependencies are intentionally not installed and no service code exists. The commands
-below become available as Phase 2 scaffolding lands:
+The backend runs on port **8100** locally (port 8000 is occupied by a system service on
+the development machine; the frontend proxy target is configurable via
+`VITE_API_PROXY_TARGET`).
 
 ```bash
-# Backend (once implemented)
+# Local infrastructure (requires docker group membership; see Known issues)
+docker compose up -d                   # PostgreSQL 16 + Mosquitto
+
+# Backend
 cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-alembic upgrade head
-uvicorn app.main:app --reload          # API docs at http://localhost:8000/docs
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+alembic upgrade head                   # applies migration 0001 (five Phase 2 tables)
+uvicorn app.main:app --reload --port 8100
+# API docs: http://localhost:8100/docs
 
-# Frontend (once implemented)
-cd frontend
+# Frontend
+cd ../frontend
 npm install
-npm run dev
+npm run dev                            # http://localhost:5173 (proxies /api to backend)
+```
 
-# Infrastructure (once the compose file lands in Phase 2)
-docker compose up -d                   # PostgreSQL + MQTT broker
+Health endpoints: `GET /api/v1/health/live` (liveness), `GET /api/v1/health/ready`
+(readiness incl. PostgreSQL check), `GET /api/v1/health/db` (database health).
+
+## Testing
+
+```bash
+# Full Phase 2 verification (backend unit tests + frontend build + MQTT smoke check)
+scripts/verify_stack.sh
+scripts/verify_stack.sh --api http://127.0.0.1:8100   # adds live endpoint checks
+
+# Backend suites
+cd backend && .venv/bin/pytest -q                       # unit tests, no infrastructure
+AGRISMART_DB_TESTS=1 .venv/bin/pytest tests/integration # needs compose PostgreSQL
+
+# Frontend
+cd frontend && npm run build                            # tsc type-check + vite build
 ```
 
 Configuration is read exclusively from environment variables. See `.env.example` for the
@@ -131,3 +150,14 @@ planned variable names; never commit real secrets.
 - Database changes go through Alembic migrations.
 - All endpoints are documented (FastAPI auto-docs plus `documentation/API_SPEC.md`).
 - Automated tests accompany each phase (unit, integration and contract levels).
+
+## Known issues
+
+- Docker commands require `docker` group membership on the development machine
+  (`sudo usermod -aG docker $USER`, then re-login). Until then, the compose
+  PostgreSQL/Mosquitto stack cannot be started from this account, so the guarded
+  database integration tests (`AGRISMART_DB_TESTS=1`) await that run. The migration
+  itself is validated by compiling it for the PostgreSQL dialect offline, and the ORM
+  layer is exercised against a real SQLAlchemy engine in unit tests.
+- `scripts/dev_mqtt_smoke.py` provides an unprivileged MQTT broker round-trip check for
+  machines where Docker is unavailable; docker-compose Mosquitto remains canonical.

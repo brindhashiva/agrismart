@@ -1,0 +1,113 @@
+{
+  "app": {
+    "name": "AgriSmart",
+    "tagline": "AI and IoT-based smart farming platform"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "groups": {
+      "monitoring": "Farm monitoring",
+      "intelligence": "Applied intelligence",
+      "planning": "Farm planning"
+    }
+  },
+  "language": {
+    "label": "Interface language",
+    "plannedNote": "{{count}} more languages are registered and pending validation.",
+    "disabledOption": "{{name}} (planned)"
+  },
+  "status": {
+    "ok": "Connected",
+    "unavailable": "Unavailable",
+    "checking": "Checking…",
+    "planned": "Coming soon"
+  },
+  "dashboard": {
+    "heading": "Farm overview",
+    "subheading": "Platform status and module availability. Sensor monitoring and farm data begin with Phase 3.",
+    "apiStatusTitle": "API service",
+    "apiStatusDetail": "Backend liveness (/health/live)",
+    "databaseStatusTitle": "Database",
+    "databaseStatusDetail": "PostgreSQL readiness (/health/ready)",
+    "versionLabel": "Version {{version}}",
+    "environmentLabel": "Environment: {{environment}}",
+    "emptyFarmsTitle": "No farms yet",
+    "emptyFarmsDescription": "Farm and plot management, along with live sensor monitoring, arrive in Phase 3.",
+    "modulesHeading": "Feature modules",
+    "modulesSubheading": "Fifteen modules are planned. Modules marked Coming soon are not implemented yet."
+  },
+  "feature": {
+    "iot-monitoring": {
+      "title": "IoT real-time monitoring",
+      "description": "Live sensor readings streamed from farm devices, with simulated data clearly labeled until hardware arrives."
+    },
+    "crop-recommendation": {
+      "title": "Crop recommendation",
+      "description": "Soil and climate driven crop suggestions with model confidence and SHAP explanations."
+    },
+    "disease-detection": {
+      "title": "Plant disease detection",
+      "description": "Leaf image analysis with a CNN model, confidence scores and Grad-CAM visual explanations."
+    },
+    "ai-assistant": {
+      "title": "AI farmer assistant",
+      "description": "Retrieval-augmented answers grounded in agricultural knowledge sources, with citations."
+    },
+    "decision-engine": {
+      "title": "Decision engine",
+      "description": "Context-aware recommendations that combine sensor, weather and crop state."
+    },
+    "explainability": {
+      "title": "Explainability",
+      "description": "Confidence-aware AI outputs with per-prediction explanations across models."
+    },
+    "fertilizer-recommendation": {
+      "title": "Fertilizer recommendation",
+      "description": "Nutrient plans derived from soil measurements, crop needs and rationale."
+    },
+    "irrigation-recommendation": {
+      "title": "Irrigation recommendation",
+      "description": "Soil moisture, weather and crop stage based irrigation scheduling."
+    },
+    "disease-risk": {
+      "title": "Disease risk prediction",
+      "description": "Forward-looking disease risk scores from weather and field conditions."
+    },
+    "weather-advisory": {
+      "title": "Weather-aware advisory",
+      "description": "Actionable advisories tied to current and forecast weather per farm."
+    },
+    "anomaly-detection": {
+      "title": "Sensor anomaly detection",
+      "description": "Automatic flagging of suspect sensor behavior for review."
+    },
+    "voice-assistant": {
+      "title": "Multilingual voice assistant",
+      "description": "Speech interaction for validated languages, alongside the text assistant."
+    },
+    "digital-twin": {
+      "title": "Farm digital twin",
+      "description": "A live mirrored state of the farm for monitoring and scenario analysis."
+    },
+    "what-if-simulation": {
+      "title": "What-if simulation",
+      "description": "Run scenario variants against farm models and compare outcomes."
+    },
+    "crop-rotation": {
+      "title": "Crop rotation intelligence",
+      "description": "Multi-season rotation planning honoring agronomic constraints."
+    }
+  },
+  "states": {
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "retry": "Retry",
+    "empty": "Nothing here yet",
+    "comingSoonTitle": "This module is coming soon",
+    "comingSoonBody": "{{title}} is part of the development roadmap and has no implementation yet. No placeholder data will be shown for it."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you requested does not exist."
+  }
+}

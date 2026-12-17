@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Datasets: manifests stay, data does not
+datasets/raw/**
+datasets/processed/**
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+
+# Model artifacts and vector indexes
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.onnx
+ai/rag/index/
+ai/model_registry/
+
+# Uploads and generated media
+uploads/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

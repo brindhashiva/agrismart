@@ -43,6 +43,18 @@ def problem_response(
 
 
 def _register_handlers(app: FastAPI) -> None:
+    from app.schemas.common import ApiHTTPError
+
+    @app.exception_handler(ApiHTTPError)
+    async def _api_http_error(request: Request, exc: ApiHTTPError) -> JSONResponse:
+        trace_id = getattr(request.state, "trace_id", str(uuid.uuid4()))
+        return problem_response(
+            status_code=exc.status_code,
+            title=exc.title,
+            detail=exc.detail,
+            trace_id=trace_id,
+        )
+
     @app.exception_handler(StarletteHTTPException)
     async def _http_exception(
         request: Request, exc: StarletteHTTPException

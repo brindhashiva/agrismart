@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import "./i18n";
 import "./styles/global.css";
 import { App } from "./App";
+import { AuthProvider } from "./contexts/AuthContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
 const container = document.getElementById("root");
@@ -15,9 +16,11 @@ if (!container) {
 createRoot(container).render(
   <StrictMode>
     <BrowserRouter>
-      <LanguageProvider>
-        <App />
-      </LanguageProvider>
+      <AuthProvider>
+        <LanguageProvider>
+          <App />
+        </LanguageProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );

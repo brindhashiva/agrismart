@@ -74,3 +74,17 @@ def dispose_engine() -> None:
         _engine.dispose()
         _engine = None
         _session_factory = None
+
+
+def session_dependency() -> Iterator[Session]:
+    """FastAPI dependency: per-request session with commit/rollback semantics."""
+    session = get_session_factory()()
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    finally:
+        session.close()
+

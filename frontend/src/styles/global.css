@@ -442,3 +442,201 @@ a {
     display: none;
   }
 }
+
+/* ---- Auth pages ---- */
+
+.page--narrow {
+  max-width: 440px;
+  margin: var(--space-8) auto;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 0.9rem;
+}
+
+.field input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  font-size: 1rem;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+}
+
+.field-hint {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.form-error {
+  color: var(--color-danger);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* ---- Inline create forms ---- */
+
+.inline-form {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.inline-form .field {
+  flex: 1 1 160px;
+}
+
+/* ---- Entity lists (farms / plots / devices) ---- */
+
+.entity-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.entity-row {
+  align-items: center;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+}
+
+.entity-row--compact {
+  padding: var(--space-2) var(--space-3);
+}
+
+.entity-row__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.entity-row__main:hover strong {
+  color: var(--color-accent);
+}
+
+.button--danger {
+  background: #b3401f;
+}
+
+/* ---- Alert list ---- */
+
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.alert-row {
+  align-items: flex-start;
+  background: #fff8f5;
+  border: 1px solid #f0d4c6;
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+}
+
+.alert-row--resolved {
+  background: var(--color-surface-soft);
+  border-color: var(--color-border);
+  opacity: 0.75;
+}
+
+.alert-row__content {
+  flex: 1;
+}
+
+.alert-row__header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.alert-type {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-family: monospace;
+}
+
+.alert-message {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ---- IoT device grid ---- */
+
+.device-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.chart-wrapper {
+  margin-top: var(--space-3);
+}
+
+.simulated-notice {
+  background: #fef3e2;
+  border: 1px solid #f0d070;
+  border-radius: var(--radius-md);
+  color: #7a5a0a;
+  font-size: 0.8rem;
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.metric-unit {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.page__heading-meta {
+  margin-top: var(--space-2);
+}
+
+/* ---- Sidebar footer ---- */
+
+.sidebar__footer {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.sidebar__user-email {
+  color: #a8c9b2;
+  font-size: 0.75rem;
+  word-break: break-all;
+}

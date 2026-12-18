@@ -9,11 +9,13 @@ models during implementation and remain visible in the OpenAPI document.
 
 | Module | Prefix | Purpose |
 | --- | --- | --- |
-| `auth.py` | `/auth` | Register, login, token refresh, current user |
-| `users.py` | `/users` | Profile, preferred language |
-| `farms.py` | `/farms` | Farm CRUD |
-| `plots.py` | `/plots` | Plot CRUD, soil baseline, crop assignment |
-| `sensors.py` | `/sensors` | Device registration/status; reading queries with time-range + aggregation params |
+| `auth.py` (**shipped**) | `/auth` | Register, login, token refresh, current user |
+| `users.py` (**shipped**) | `/users` | Profile, preferred language |
+| `farms.py` (**shipped**) | `/farms` | Farm CRUD |
+| `plots.py` (**shipped**) | `/plots` | Plot CRUD, soil baseline, crop assignment |
+| `sensors.py` (**shipped**) | `/sensors` | Device registration/status; reading queries with time-range + aggregation params |
+| `sensor_readings.py` (**shipped**) | `/sensors/{id}/readings`, `/plots/{id}/readings` | Historical sensor reading queries |
+| `alerts.py` (**shipped**) | `/alerts` | Sensor alert feed, farm/plot scoping, resolve |
 | `anomalies.py` | `/anomalies` | List/acknowledge anomaly events |
 | `crops.py` | `/crops` | Crop catalog |
 | `recommendations_crop.py` | `/recommendations/crop` | Create/list crop recommendations |

@@ -5,10 +5,7 @@ monitoring, machine-learning crop and input recommendations, CNN-based plant dis
 detection, a multilingual AI farmer assistant built on retrieval-augmented generation
 (RAG), a farm digital twin, and what-if simulation.
 
-**Status: Phase 2 (software foundation) implemented.** Backend, database layer, frontend
-shell, local infrastructure definitions and automated tests exist. No AI features are
-implemented yet: every not-yet-built module renders an honest Coming soon page, and no
-placeholder or fabricated predictions are shown anywhere.
+**Status: Phase 3 (farmer management, farm management and simulated IoT integration) implemented.** Authentication, farm/plot/device CRUD, the simulated sensor provider with deterministic time-series, the ingestion worker, historical reading queries, threshold-based alerts and the live IoT dashboard all exist and pass their test suites.
 
 ## Important scope note: hardware
 
@@ -109,13 +106,13 @@ docker compose up -d                   # PostgreSQL 16 + Mosquitto
 cd backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
-alembic upgrade head                   # applies migration 0001 (five Phase 2 tables)
+alembic upgrade head                   # applies all migrations through 0002
 uvicorn app.main:app --reload --port 8100
 # API docs: http://localhost:8100/docs
 
 # Frontend
 cd ../frontend
-npm install
+npm install --legacy-peer-deps
 npm run dev                            # http://localhost:5173 (proxies /api to backend)
 ```
 
@@ -125,7 +122,7 @@ Health endpoints: `GET /api/v1/health/live` (liveness), `GET /api/v1/health/read
 ## Testing
 
 ```bash
-# Full Phase 2 verification (backend unit tests + frontend build + MQTT smoke check)
+# Full Phase 3 verification (backend unit tests + frontend build + MQTT smoke check)
 scripts/verify_stack.sh
 scripts/verify_stack.sh --api http://127.0.0.1:8100   # adds live endpoint checks
 
@@ -135,6 +132,7 @@ AGRISMART_DB_TESTS=1 .venv/bin/pytest tests/integration # needs compose PostgreS
 
 # Frontend
 cd frontend && npm run build                            # tsc type-check + vite build
+cd frontend && npm test                                 # vitest unit tests (17 tests)
 ```
 
 Configuration is read exclusively from environment variables. See `.env.example` for the

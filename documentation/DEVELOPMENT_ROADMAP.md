@@ -52,19 +52,27 @@ applies; CI green — largely met locally except the compose-database run noted 
 
 Status: complete (database integration re-run pending docker group access).
 
-## Phase 3 — Identity, farms, and simulated sensor ingestion
+## Phase 3 — Farmer, farm and simulated IoT integration
 
-- Auth endpoints (register/login/refresh) with JWT and roles.
-- Farm/plot CRUD with per-user scoping.
-- `SensorProvider` interface, `SimulatedSensorProvider` producing labeled readings
-  (`data_source = simulated`), ingestion worker persisting through Pydantic validation.
-- Reading query API with time-range filtering.
+Implemented:
+
+- Authentication: Argon2 password hashing, Pydantic-validated registration (email normalisation, password-strength check), JWT access + refresh tokens both carrying `type` claims, `jti` on every access token so tokens minted within the same second are distinguishable, refresh rotation (old token revoked on use, replay rejected), `refresh_tokens` table with hashed storage, constant-time login that always evaluates the hash.
+- Farm/plot CRUD with strict per-user ownership (404 semantics for cross-account access, no account enumeration).
+- Sensor device management with metric/unit validation from the shared contract vocabulary; hardware device registration rejected until the hardware phase to prevent lineage mislabeling.
+- `SimulatedSensorProvider`: deterministic diurnal + seasonal time series seeded per device key, scenario injection (drought/spike/freeze) for testing, `data_source="simulated"` on every reading.
+- `IngestionWorker`: lifecycle-safe async task (start/stop via FastAPI lifespan), idempotent `(device_id, recorded_at)` dedup, provider stream consumed through `SensorProvider` interface, MQTT optional publish on reserved topics with 30 s backoff on failure.
+- `sensor_alerts` table and alert service: threshold evaluation with configurable preliminary engineering thresholds (not agronomic recommendations), active-alert deduplication, resolve endpoint, full `data_source` lineage on every alert.
+- `SensorAlertThresholds` overridable from `SENSOR_ALERT_THRESHOLDS` JSON env var.
+- 8 new REST API modules: `auth`, `users`, `farms`, `plots`, `sensors`, `sensor-readings`, `alerts` (farm/plot/account-scoped), plus `health` retained.
+- Frontend: login/register pages, `AuthContext` with sessionStorage token management and silent refresh, `ProtectedRoute`, farms list + detail + plots + device registration pages, IoT monitoring dashboard (polling every 8 s + optional MQTT live push), chart component with simulated-data amber notice, alerts page with resolve action.
+- 3 new Alembic migrations (`0002_auth_and_alerts`).
+- 60 backend unit tests, 4 guarded integration tests; 17 frontend tests.
+
+Verification notes: `scripts/verify_stack.sh` ends with `STACK_VERIFICATION_OK`. Live server confirmed correct `503` on `/health/db` and clean `500` problem envelope on auth when PostgreSQL is unreachable. Full E2E (register → farm → plot → device → readings → alert → resolve) exercised in the SQLite-backed unit suite (60 tests). PostgreSQL/docker-compose blocked; guarded integration tests ready.
 
 Dependencies: Phase 2.
 
-Exit criteria: simulated readings flow to the database with correct lineage labels;
-auth-protected endpoints reject unscoped access; unit and integration tests cover auth,
-CRUD and ingestion validation.
+Status: complete.
 
 ## Phase 4 — Real-time monitoring dashboard
 

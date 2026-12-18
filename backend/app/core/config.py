@@ -40,14 +40,34 @@ class Settings(BaseSettings):
     postgres_user: str = Field(default="agrismart", alias="POSTGRES_USER")
     postgres_password: str = Field(default="", alias="POSTGRES_PASSWORD")
 
-    # --- MQTT (broker used from Phase 4; connection settings ready now) ---
+    # --- Authentication tokens ---
+    access_token_expire_minutes: int = Field(
+        default=30, alias="ACCESS_TOKEN_EXPIRE_MINUTES"
+    )
+    refresh_token_expire_days: int = Field(
+        default=7, alias="REFRESH_TOKEN_EXPIRE_DAYS"
+    )
+    jwt_algorithm: str = Field(default="HS256", alias="JWT_ALGORITHM")
+
+    # --- MQTT (optional publishing path for the ingestion worker) ---
     mqtt_host: str = Field(default="localhost", alias="MQTT_HOST")
     mqtt_port: int = Field(default=1883, alias="MQTT_PORT")
     mqtt_user: str = Field(default="", alias="MQTT_USER")
     mqtt_password: str = Field(default="", alias="MQTT_PASSWORD")
     mqtt_topic_prefix: str = Field(default="agrismart", alias="MQTT_TOPIC_PREFIX")
+    mqtt_publish_enabled: bool = Field(default=True, alias="MQTT_PUBLISH_ENABLED")
 
+    # --- Simulated sensor ingestion ---
     sensor_providers: str = Field(default="simulated", alias="SENSOR_PROVIDERS")
+    sensor_ingest_interval_seconds: float = Field(
+        default=5.0, alias="SENSOR_INGEST_INTERVAL_SECONDS"
+    )
+    # Optional JSON override of preliminary alert thresholds, e.g.
+    # {"soil_moisture": {"low": 18, "high": 46}}. These are engineering guardrails
+    # for anomaly flagging, not universal agronomic recommendations.
+    sensor_alert_thresholds: Annotated[str | None, NoDecode] = Field(
+        default=None, alias="SENSOR_ALERT_THRESHOLDS"
+    )
 
     @field_validator("cors_allowed_origins", mode="before")
     @classmethod

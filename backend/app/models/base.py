@@ -57,6 +57,19 @@ class SensorDataQuality(StrEnum):
     INTERPOLATED = "interpolated"
 
 
+class SensorAlertType(StrEnum):
+    THRESHOLD_LOW = "threshold_low"
+    THRESHOLD_HIGH = "threshold_high"
+    STALE = "stale"
+    SIMULATED_SCENARIO = "simulated_scenario"
+
+
+class SensorAlertSeverity(StrEnum):
+    INFO = "info"
+    WARNING = "warning"
+    CRITICAL = "critical"
+
+
 def varchar_enum(enum_type: type[StrEnum], name: str):
     """Shared Enum column helper (VARCHAR-backed, length fits the longest value)."""
     max_len = max(len(value) for value in enum_type)

@@ -1,6 +1,50 @@
-"""Pydantic request/response schemas.
+"""Pydantic request/response schemas."""
 
-Phase 2 exposes health and service-metadata schemas; domain schemas (farms, plots,
-sensors, recommendations) arrive with their routers in later phases so nothing here
-describes endpoints that do not exist yet.
-"""
+from app.schemas.auth import (
+    LoginRequest,
+    RefreshRequest,
+    RegisterRequest,
+    TokenPair,
+    UpdateUserRequest,
+    UserOut,
+)
+from app.schemas.common import ApiHTTPError, FieldError, ProblemDetail
+from app.schemas.farms import FarmCreate, FarmOut, FarmPatch, PlotCreate, PlotOut, PlotPatch
+from app.schemas.health import HealthDatabase, HealthLive, HealthReady
+from app.schemas.sensors import (
+    AlertPage,
+    ReadingPage,
+    SensorAlertOut,
+    SensorDeviceCreate,
+    SensorDeviceOut,
+    SensorDevicePatch,
+    SensorReadingOut,
+)
+
+__all__ = [
+    "AlertPage",
+    "ApiHTTPError",
+    "FarmCreate",
+    "FarmOut",
+    "FarmPatch",
+    "FieldError",
+    "HealthDatabase",
+    "HealthLive",
+    "HealthReady",
+    "LoginRequest",
+    "PlotCreate",
+    "PlotOut",
+    "PlotPatch",
+    "ProblemDetail",
+    "ReadingPage",
+    "RefreshRequest",
+    "RegisterRequest",
+    "SensorAlertOut",
+    "SensorDeviceCreate",
+    "SensorDeviceOut",
+    "SensorDevicePatch",
+    "SensorReadingOut",
+    "TokenPair",
+    "UpdateUserRequest",
+    "UserOut",
+]

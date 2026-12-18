@@ -28,7 +28,23 @@ async def lifespan(app: FastAPI):
         "AgriSmart API starting",
         extra={"environment": settings.app_env, "version": __version__},
     )
+    worker = None
+    try:
+        from app.workers.ingest import build_worker
+
+        worker = build_worker()
+        if worker is not None:
+            await worker.start()
+            app.state.ingestion_worker = worker
+    except Exception as exc:  # DB/broker unavailable at boot must not kill the API.
+        logger.warning(
+            "Ingestion worker deferred",
+            extra={"error": exc.__class__.__name__},
+        )
     yield
+    from app.workers.ingest import shutdown_worker
+
+    await shutdown_worker(worker)
     logger.info("AgriSmart API shutting down")
 
 

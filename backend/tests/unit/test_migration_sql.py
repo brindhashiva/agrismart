@@ -22,7 +22,8 @@ def _offline_sql(capsys) -> str:
 def test_offline_migration_creates_all_phase2_tables(capsys) -> None:
     sql = _offline_sql(capsys)
     for table in (
-        "users", "farms", "plots", "sensor_devices", "sensor_readings"
+        "users", "farms", "plots", "sensor_devices", "sensor_readings",
+        "refresh_tokens", "sensor_alerts",
     ):
         assert f"CREATE TABLE {table}" in sql, f"missing table {table}"
 
@@ -47,3 +48,16 @@ def test_offline_migration_enforces_ingestion_idempotency(capsys) -> None:
 def test_offline_migration_has_cascading_foreign_keys(capsys) -> None:
     sql = _offline_sql(capsys)
     assert sql.count("ON DELETE CASCADE") >= 4
+
+
+def test_offline_migration_phase3_auth_and_alert_columns(capsys) -> None:
+    sql = _offline_sql(capsys)
+    assert "token_hash" in sql
+    assert "revoked_at" in sql
+    assert "expires_at" in sql
+    assert "alert_type" in sql
+    assert "severity" in sql
+    assert "resolved_at" in sql
+    assert "resolved_by_user_id" in sql
+    assert "ix_refresh_tokens_token_hash" in sql
+    assert "ix_sensor_alerts_farm_id" in sql

@@ -18,3 +18,6 @@ os.environ.setdefault("POSTGRES_DB", os.environ.get("POSTGRES_DB", "agrismart"))
 os.environ.setdefault("POSTGRES_PASSWORD", os.environ.get("POSTGRES_PASSWORD", "agrismart"))
 
 DB_TESTS_ENABLED = os.environ.get("AGRISMART_DB_TESTS") == "1"
+# Keep the ingestion worker out of unit-test processes (no infrastructure here).
+os.environ.setdefault("SENSOR_PROVIDERS", "")
+os.environ.setdefault("MQTT_PUBLISH_ENABLED", "false")

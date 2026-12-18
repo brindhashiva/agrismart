@@ -13,7 +13,7 @@ export interface FeatureModule {
 }
 
 export const FEATURES: readonly FeatureModule[] = [
-  { id: "iot-monitoring", route: "/modules/iot-monitoring", status: "planned", group: "monitoring" },
+  { id: "iot-monitoring", route: "/modules/iot-monitoring", status: "live", group: "monitoring" },
   { id: "crop-recommendation", route: "/modules/crop-recommendation", status: "planned", group: "intelligence" },
   { id: "disease-detection", route: "/modules/disease-detection", status: "planned", group: "intelligence" },
   { id: "ai-assistant", route: "/modules/ai-assistant", status: "planned", group: "intelligence" },
@@ -23,7 +23,7 @@ export const FEATURES: readonly FeatureModule[] = [
   { id: "irrigation-recommendation", route: "/modules/irrigation-recommendation", status: "planned", group: "planning" },
   { id: "disease-risk", route: "/modules/disease-risk", status: "planned", group: "intelligence" },
   { id: "weather-advisory", route: "/modules/weather-advisory", status: "planned", group: "monitoring" },
-  { id: "anomaly-detection", route: "/modules/anomaly-detection", status: "planned", group: "monitoring" },
+  { id: "anomaly-detection", route: "/modules/anomaly-detection", status: "live", group: "monitoring" },
   { id: "voice-assistant", route: "/modules/voice-assistant", status: "planned", group: "intelligence" },
   { id: "digital-twin", route: "/modules/digital-twin", status: "planned", group: "planning" },
   { id: "what-if-simulation", route: "/modules/what-if-simulation", status: "planned", group: "planning" },

@@ -21,6 +21,25 @@ class ProblemDetail(BaseModel):
     errors: dict[str, list[FieldError]] | None = None
 
 
+class ApiHTTPError(Exception):
+    """Domain-level error carrying the HTTP semantics of a failure.
+
+    Services raise this instead of FastAPI exceptions so business code stays
+    transport-agnostic while responses keep the problem envelope.
+    """
+
+    def __init__(
+        self,
+        status_code: int,
+        title: str,
+        detail: str,
+    ) -> None:
+        super().__init__(title)
+        self.status_code = status_code
+        self.title = title
+        self.detail = detail
+
+
 class ComponentStatus(BaseModel):
     component: str
     status: str = Field(description="ok | unavailable")

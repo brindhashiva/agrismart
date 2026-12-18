@@ -23,7 +23,16 @@ def test_api_v1_index_lists_shipped_modules() -> None:
     response = client.get("/api/v1")
     assert response.status_code == 200
     body = response.json()
-    assert body["modules"] == ["health"]
+    assert body["modules"] == [
+        "health",
+        "auth",
+        "users",
+        "farms",
+        "plots",
+        "sensors",
+        "sensor-readings",
+        "alerts",
+    ]
 
 
 def test_health_live_returns_service_status() -> None:
